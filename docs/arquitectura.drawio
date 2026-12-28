@@ -1,0 +1,194 @@
+<mxfile host="app.diagrams.net" modified="2026-12-28T04:47:00.000Z" agent="Draw.io" version="24.0.0" type="device">
+  <diagram id="caleidos-eks-simple" name="Arquitectura EKS HA (Simple)">
+    <mxGraphModel dx="1280" dy="720" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1280" pageHeight="720" math="0" shadow="0">
+      <root>
+        <mxCell id="0" />
+        <mxCell id="1" parent="0" />
+
+        <!-- ENCABEZADO -->
+        <mxCell id="title" value="&lt;b style=&quot;font-size:17px;&quot;&gt;Arquitectura AWS EKS Alta Disponibilidad — acme-eks-ha&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:11px;&quot; color=&quot;#CBD5E1&quot;&gt;Región us-east-2 (Ohio)  •  Terraform (IaC)  •  Multi-AZ  •  NGINX + HPA  •  Enfoque FinOps&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#232F3E;strokeColor=#232F3E;fontColor=#FFFFFF;align=left;verticalAlign=middle;spacingLeft=20;" vertex="1" parent="1">
+          <mxGeometry x="25" y="18" width="1225" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- CONTENEDOR VPC Y ZONAS DE DISPONIBILIDAD -->
+        <mxCell id="vpc" value="&lt;b style=&quot;font-size:13px;&quot;&gt;VPC Multi-AZ&lt;/b&gt;   &lt;font color=&quot;#4D7C0F&quot;&gt;(us-east-2)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FDF8;strokeColor=#248814;strokeWidth=2;fontColor=#1B660F;verticalAlign=top;align=left;spacingTop=8;spacingLeft=52;fontSize=12;" vertex="1" parent="1">
+          <mxGeometry x="220" y="96" width="710" height="496" as="geometry" />
+        </mxCell>
+
+        <mxCell id="az_a" value="&lt;b&gt;AZ us-east-2a&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F4FAFA;strokeColor=#00A4A6;strokeWidth=1.5;fontColor=#006D6F;verticalAlign=top;align=left;spacingTop=5;spacingLeft=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="275" y="136" width="305" height="364" as="geometry" />
+        </mxCell>
+
+        <mxCell id="az_b" value="&lt;b&gt;AZ us-east-2b&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#F4FAFA;strokeColor=#00A4A6;strokeWidth=1.5;fontColor=#006D6F;verticalAlign=top;align=right;spacingTop=5;spacingRight=12;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="600" y="136" width="305" height="364" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub_a" value="Subnet Pública" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF6E6;strokeColor=#7AA116;strokeWidth=1;fontColor=#3F6212;verticalAlign=top;align=left;spacingTop=3;spacingLeft=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="290" y="164" width="275" height="128" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pub_b" value="Subnet Pública" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EBF6E6;strokeColor=#7AA116;strokeWidth=1;fontColor=#3F6212;verticalAlign=top;align=right;spacingTop=3;spacingRight=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="615" y="164" width="275" height="128" as="geometry" />
+        </mxCell>
+
+        <mxCell id="priv_a" value="Subnet Privada (sin IP pública)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F2FA;strokeColor=#147EBA;strokeWidth=1;fontColor=#0F4C81;verticalAlign=top;align=left;spacingTop=4;spacingLeft=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="290" y="312" width="275" height="176" as="geometry" />
+        </mxCell>
+
+        <mxCell id="priv_b" value="Subnet Privada (sin IP pública)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E6F2FA;strokeColor=#147EBA;strokeWidth=1;fontColor=#0F4C81;verticalAlign=top;align=right;spacingTop=4;spacingRight=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="615" y="312" width="275" height="176" as="geometry" />
+        </mxCell>
+
+        <!-- COLUMNA IZQUIERDA -->
+        <mxCell id="user" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Usuarios&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;Navegador / curl&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#232F3E;strokeWidth=2;fontColor=#1E293B;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="173" width="125" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="iac" value="&lt;b style=&quot;font-size:11px;&quot;&gt;Terraform + kubectl&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#5B21B6&quot;&gt;Infraestructura IaC&lt;br&gt;y manifiestos K8s&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3F0FF;strokeColor=#6D28D9;strokeWidth=1.5;fontColor=#4C1D95;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="380" width="125" height="72" as="geometry" />
+        </mxCell>
+
+        <mxCell id="legend" value="&lt;b&gt;Flujos&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#D86613&quot;&gt;&lt;b&gt;━━▶&lt;/b&gt;&lt;/font&gt; Entrada HTTP&lt;br&gt;&lt;font color=&quot;#0284C7&quot;&gt;&lt;b&gt;╌╌▶&lt;/b&gt;&lt;/font&gt; Salida NAT&lt;br&gt;&lt;font color=&quot;#7C3AED&quot;&gt;&lt;b&gt;━━▶&lt;/b&gt;&lt;/font&gt; EKS / HPA&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;&lt;b&gt;╌╌▶&lt;/b&gt;&lt;/font&gt; IaC / Logs" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#CBD5E1;strokeWidth=1;fontColor=#334155;align=left;spacingLeft=12;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="490" width="125" height="96" as="geometry" />
+        </mxCell>
+
+        <!-- CAPA PÚBLICA -->
+        <mxCell id="igw" value="&lt;b&gt;Internet&lt;br&gt;Gateway&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#8C4FFF;strokeColor=#5B21B6;strokeWidth=1.5;fontColor=#FFFFFF;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="185" y="176" width="72" height="52" as="geometry" />
+        </mxCell>
+
+        <mxCell id="lb" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Load Balancer (Multi-AZ)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#7C2D12&quot;&gt;HTTP :80  →  NodePort :31949&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF3E6;strokeColor=#D86613;strokeWidth=2;fontColor=#9A3412;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="455" y="174" width="270" height="56" as="geometry" />
+        </mxCell>
+
+        <mxCell id="nat" value="&lt;b&gt;NAT Gateway&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;1 único en Lab (FinOps)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#E0F2FE;strokeColor=#0284C7;strokeWidth=1.5;fontColor=#075985;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="305" y="236" width="138" height="46" as="geometry" />
+        </mxCell>
+
+        <mxCell id="prod_nat" value="&lt;b&gt;En Producción&lt;/b&gt;&lt;br&gt;&lt;font style=&quot;font-size:9px;&quot;&gt;2.º NAT Gateway aquí&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;dashed=1;fillColor=#FFFBEB;strokeColor=#D97706;strokeWidth=1;fontColor=#92400E;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="737" y="236" width="138" height="46" as="geometry" />
+        </mxCell>
+
+        <!-- CAPA PRIVADA: NODOS Y PODS -->
+        <mxCell id="node_a" value="&lt;b style=&quot;font-size:11px;&quot;&gt;EC2 Node 1&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;t3.small SPOT  •  10.0.1.172&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F4C81;strokeWidth=1.5;fontColor=#0F172A;verticalAlign=top;spacingTop=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="308" y="344" width="240" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pod_a" value="&lt;b style=&quot;font-size:11px;&quot;&gt;Pod NGINX&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#15803D&quot;&gt;IP 10.0.1.8  •  50% tráfico&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="328" y="400" width="200" height="58" as="geometry" />
+        </mxCell>
+
+        <mxCell id="node_b" value="&lt;b style=&quot;font-size:11px;&quot;&gt;EC2 Node 2&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#475569&quot;&gt;t3.small SPOT  •  10.0.2.52&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFFFFF;strokeColor=#0F4C81;strokeWidth=1.5;fontColor=#0F172A;verticalAlign=top;spacingTop=8;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="632" y="344" width="240" height="130" as="geometry" />
+        </mxCell>
+
+        <mxCell id="pod_b" value="&lt;b style=&quot;font-size:11px;&quot;&gt;Pod NGINX&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#15803D&quot;&gt;IP 10.0.2.68  •  50% tráfico&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#DCFCE7;strokeColor=#16A34A;strokeWidth=1.5;fontColor=#14532D;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="652" y="400" width="200" height="58" as="geometry" />
+        </mxCell>
+
+        <!-- BARRA HPA -->
+        <mxCell id="hpa" value="&lt;b style=&quot;font-size:11px;&quot;&gt;Autoescalado HPA + Metrics Server&lt;/b&gt;&lt;br&gt;Target CPU: &lt;b&gt;50%&lt;/b&gt;  |  Rango: &lt;b&gt;2 a 6 pods&lt;/b&gt;  |  Prueba stress-ng: &lt;b&gt;1% → 126% CPU (2 → 5 pods)&lt;/b&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F3E8FF;strokeColor=#7C3AED;strokeWidth=1.5;fontColor=#4C1D95;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="290" y="516" width="600" height="56" as="geometry" />
+        </mxCell>
+
+        <!-- COLUMNA DERECHA: SERVICIOS ADMINISTRADOS -->
+        <mxCell id="eks_cp" value="&lt;b style=&quot;font-size:12px;&quot;&gt;EKS Control Plane&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Clúster &lt;b&gt;acme-eks-ha&lt;/b&gt; (K8s 1.31)&lt;br&gt;• Add-ons: &lt;b&gt;vpc-cni&lt;/b&gt;, kube-proxy, coredns&lt;br&gt;• &lt;i&gt;Troubleshooting:&lt;/i&gt; add-ons fijados en IaC" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF8F2;strokeColor=#D86613;strokeWidth=2;fontColor=#7C2D12;align=left;spacingLeft=16;spacingRight=12;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="126" width="290" height="138" as="geometry" />
+        </mxCell>
+
+        <mxCell id="sec" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Seguridad e Identidad&lt;/b&gt;&lt;br&gt;&lt;br&gt;• Cifrado de Secrets con &lt;b&gt;KMS&lt;/b&gt;&lt;br&gt;• &lt;b&gt;OIDC / IRSA&lt;/b&gt; + IAM Access Entries&lt;br&gt;• Nodos aislados sin IP pública" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#FFF5F6;strokeColor=#DD344C;strokeWidth=1.5;fontColor=#881337;align=left;spacingLeft=16;spacingRight=12;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="296" width="290" height="124" as="geometry" />
+        </mxCell>
+
+        <mxCell id="obs" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Observabilidad&lt;/b&gt;&lt;br&gt;&lt;br&gt;• &lt;b&gt;CloudWatch Logs&lt;/b&gt; del clúster&lt;br&gt;• &lt;b&gt;metrics-server&lt;/b&gt; (CPU / RAM)" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F0F9FF;strokeColor=#0284C7;strokeWidth=1.5;fontColor=#0C4A6E;align=left;spacingLeft=16;spacingRight=12;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="960" y="452" width="290" height="110" as="geometry" />
+        </mxCell>
+
+        <!-- BANDA INFERIOR RESUMIDA -->
+        <mxCell id="cmp_lab" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Decisiones de Lab (FinOps)&lt;/b&gt;&lt;br&gt;1 NAT Gateway • 2 × t3.small SPOT • ELB HTTP :80&lt;br&gt;&lt;font color=&quot;#64748B&quot;&gt;Presupuesto: $100 créditos (destroy post-demo)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#F8FAFC;strokeColor=#64748B;strokeWidth=1.5;fontColor=#1E293B;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="25" y="614" width="390" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cmp_prod" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Recomendación para Producción&lt;/b&gt;&lt;br&gt;2 NAT GW (sin SPOF) • ALB + ACM HTTPS :443 / WAF&lt;br&gt;&lt;font color=&quot;#047857&quot;&gt;EKS soporte estándar • Prometheus + Grafana&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#ECFDF5;strokeColor=#059669;strokeWidth=1.5;fontColor=#064E3B;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="445" y="614" width="390" height="82" as="geometry" />
+        </mxCell>
+
+        <mxCell id="cmp_res" value="&lt;b style=&quot;font-size:12px;&quot;&gt;Resultados Validados&lt;/b&gt;&lt;br&gt;Balanceo HTTP: &lt;b&gt;6 / 6 (50% AZ-a • 50% AZ-b)&lt;/b&gt;&lt;br&gt;&lt;font color=&quot;#1D4ED8&quot;&gt;HPA: 1% → 126% CPU (2 → 5 pods en vivo)&lt;/font&gt;" style="rounded=1;whiteSpace=wrap;html=1;fillColor=#EFF6FF;strokeColor=#2563EB;strokeWidth=1.5;fontColor=#1E3A8A;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="865" y="614" width="385" height="82" as="geometry" />
+        </mxCell>
+
+        <!-- CONEXIONES LIMPIAS -->
+        <mxCell id="e_user_igw" value="HTTP" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D86613;strokeWidth=2.5;endArrow=classic;fontColor=#9A3412;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="user" target="igw">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_igw_lb" value="HTTP :80" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D86613;strokeWidth=2.5;endArrow=classic;fontColor=#9A3412;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="igw" target="lb">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_lb_nodea" value=":31949" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D86613;strokeWidth=2;endArrow=classic;fontColor=#9A3412;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.148;exitY=1;exitDx=0;exitDy=0;entryX=0.779;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lb" target="node_a">
+          <mxGeometry x="-0.5" relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_lb_nodeb" value=":31949" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#D86613;strokeWidth=2;endArrow=classic;fontColor=#9A3412;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0.852;exitY=1;exitDx=0;exitDy=0;entryX=0.221;entryY=0;entryDx=0;entryDy=0;" edge="1" parent="1" source="lb" target="node_b">
+          <mxGeometry x="-0.5" relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_nodea_nat" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 3;strokeColor=#0284C7;strokeWidth=1.8;endArrow=classic;exitX=0.275;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_a" target="nat">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_nodeb_nat" value="Cross-AZ" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;jumpStyle=arc;jumpSize=7;dashed=1;dashPattern=6 3;strokeColor=#0284C7;strokeWidth=1.8;endArrow=classic;fontColor=#075985;fontSize=8;labelBackgroundColor=#FFFFFF;exitX=0.08;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="node_b" target="nat">
+          <mxGeometry x="-0.35" relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="651" y="302" />
+              <mxPoint x="374" y="302" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_nat_igw" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;dashPattern=6 3;strokeColor=#0284C7;strokeWidth=1.8;endArrow=classic;exitX=0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="nat" target="igw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="221" y="259" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_hpa_nodea" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=classic;exitX=0.23;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="hpa" target="node_a">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_hpa_nodeb" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=1.8;endArrow=classic;exitX=0.77;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="hpa" target="node_b">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_eks_nodeb" value=":443" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;strokeColor=#7C3AED;strokeWidth=1.8;startArrow=classic;endArrow=classic;fontColor=#4C1D95;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=0;exitY=0.8;exitDx=0;exitDy=0;entryX=1;entryY=0.28;entryDx=0;entryDy=0;" edge="1" parent="1" source="eks_cp" target="node_b">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="944" y="236" />
+              <mxPoint x="944" y="380" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_sec_eks" value="" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#DD344C;strokeWidth=1.5;endArrow=classic;exitX=0.5;exitY=0;exitDx=0;exitDy=0;entryX=0.5;entryY=1;entryDx=0;entryDy=0;" edge="1" parent="1" source="sec" target="eks_cp">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+
+        <mxCell id="e_eks_obs" value="logs" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;fontColor=#334155;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=1;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="eks_cp" target="obs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1266" y="195" />
+              <mxPoint x="1266" y="507" />
+            </Array>
+          </mxGeometry>
+        </mxCell>
+
+        <mxCell id="e_iac_vpc" value="despliega" style="edgeStyle=orthogonalEdgeStyle;rounded=0;html=1;dashed=1;strokeColor=#475569;strokeWidth=1.5;endArrow=classic;fontColor=#334155;fontSize=9;labelBackgroundColor=#FFFFFF;exitX=1;exitY=0.5;exitDx=0;exitDy=0;entryX=0;entryY=0.645;entryDx=0;entryDy=0;" edge="1" parent="1" source="iac" target="vpc">
+          <mxGeometry relative="1" as="geometry" />
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
