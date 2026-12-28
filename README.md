@@ -90,6 +90,10 @@ terraform destroy
 * **Estabilización por capas:** Validación de salud en LB/red/SGs, plano de control/nodos EKS, eventos de Pods/probes y ejecución de `kubectl rollout undo` o escalamiento controlado.
 * **Análisis de Causa Raíz (RCA):** Correlación mediante Amazon CloudWatch (Logs/Container Insights), eventos de Kubernetes (`kubectl describe` / `kubectl logs --previous`) y métricas del HPA.
 
+## Arquitectura (`us-east-2`)
+
+![Arquitectura EKS HA](docs/arquitectura.png)
+
 ## Evidencias del despliegue (`us-east-2`)
 
 ### 1. Nodos Multi-AZ y complementos (`vpc-cni`, `kube-proxy`, `coredns`)
