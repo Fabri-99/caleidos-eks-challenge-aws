@@ -1,0 +1,17 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: nginx-acme-svc
+  namespace: acme-app
+  labels:
+    app: nginx-acme
+spec:
+  type: LoadBalancer
+  selector:
+    app: nginx-acme
+  ports:
+    - name: http
+      port: 80
+      targetPort: 80
+# Nota de producción: sustituir o anteponer AWS Load Balancer Controller (ALB)
+# con Ingress y certificado TLS en AWS Certificate Manager (ACM) para HTTPS:443.

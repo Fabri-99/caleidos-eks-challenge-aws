@@ -1,0 +1,28 @@
+# Terraform
+**/.terraform/*
+*.tfstate
+*.tfstate.*
+crash.log
+crash.*.log
+*.tfvars
+!terraform.tfvars.example
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+.terraformrc
+terraform.rc
+
+# Kubernetes & AWS credentials
+kubeconfig*
+*.kubeconfig
+.aws/
+*.pem
+*.key
+.env
+.env.*
+
+# Editor & OS
+.vscode/
+.DS_Store
+Thumbs.db
