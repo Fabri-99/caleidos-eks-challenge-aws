@@ -89,3 +89,23 @@ terraform destroy
 * **Atención de incidentes:** Detección y registro en sistema de tickets/alertas, clasificación de severidad (SEV1–SEV4), priorización por impacto transaccional, escalamiento técnico y comunicación periódica a stakeholders.
 * **Estabilización por capas:** Validación de salud en LB/red/SGs, plano de control/nodos EKS, eventos de Pods/probes y ejecución de `kubectl rollout undo` o escalamiento controlado.
 * **Análisis de Causa Raíz (RCA):** Correlación mediante Amazon CloudWatch (Logs/Container Insights), eventos de Kubernetes (`kubectl describe` / `kubectl logs --previous`) y métricas del HPA.
+
+## Evidencias del despliegue (`us-east-2`)
+
+### 1. Nodos Multi-AZ y complementos (`vpc-cni`, `kube-proxy`, `coredns`)
+![Nodos Multi-AZ](docs/evidencias/01-nodes-multi-az.png)
+
+### 2. Recursos en `acme-app` y métricas de nodos
+![Recursos K8s](docs/evidencias/02-k8s-resources.png)
+
+### 3. Balanceo de carga entre nodos y Pods
+![Balanceo curl](docs/evidencias/03-load-balancing-curl.png)
+![Web NGINX](docs/evidencias/06-nginx-web.png)
+
+### 4. Escalamiento automático (HPA: 2 a 5 réplicas)
+![HPA Scale Up](docs/evidencias/04-hpa-scale-up.png)
+![Pods escalados](docs/evidencias/05-pods-scaled.png)
+
+### 5. Consola AWS (EKS y VPC)
+![EKS Cluster](docs/evidencias/07-aws-eks-cluster.png)
+![VPC Red](docs/evidencias/08-aws-vpc-network.png)

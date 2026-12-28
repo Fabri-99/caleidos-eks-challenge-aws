@@ -23,7 +23,19 @@ module "eks" {
       cidr_blocks = [module.vpc.vpc_cidr_block]
     }
   }
-
+addons = {
+    vpc-cni = {
+      before_compute = true
+      most_recent    = true
+    }
+    kube-proxy = {
+      before_compute = true
+      most_recent    = true
+    }
+    coredns = {
+      most_recent = true
+    }
+  }
   eks_managed_node_groups = {
     general = {
       name           = "acme-nodes"
